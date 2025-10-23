@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment
+  template:
+    metadata:
+      labels:
+        app: payment
+    spec:
+      containers:
+      - name: payment
+        image: demo-payment:latest
+        env:
+        - name: FAIL_RATE
+          value: "0.2"   # start with 20% failures
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/pay
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+spec:
+  selector:
+    app: payment
+  ports:
+  - port: 3000
+    targetPort: 3000

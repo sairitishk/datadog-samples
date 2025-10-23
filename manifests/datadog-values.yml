@@ -1,0 +1,19 @@
+datadog:
+  site: datadoghq.com
+  logs:
+    enabled: true
+    containerCollectAll: true   # collect all container stdout logs
+  apm:
+    enabled: true               # APM/traces
+  processAgent:
+    enabled: false
+  kubeStateMetricsEnabled: true
+  clusterAgent:
+    enabled: false
+  # Enable DogStatsD
+  dogstatsd:
+    port: 8125
+agents:
+  containers:
+    - name: trace-agent
+      # trace-agent is included in the datadog agent image typically
